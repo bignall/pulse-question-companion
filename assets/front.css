@@ -1,0 +1,101 @@
+/* Pulse Question Companion: cards of questions from connected sites. Theme colours come through
+   --pqc-accent (defaults to the theme's link colour, or ACSS's primary). */
+.pqc-cards {
+	--pqc-accent: var(--primary, var(--wp--preset--color--primary, #e23903));
+	--pqc-radius: 14px;
+	--pqc-gap: var(--space-m, 1.25rem);
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: var(--pqc-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.pqc-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs, 0.5rem);
+	margin: 0;
+	padding: var(--space-m, 1.25rem);
+	overflow: hidden;
+	background: color-mix(in srgb, var(--pqc-accent) 5%, var(--wp--preset--color--base, #fff));
+	border: 1px solid color-mix(in srgb, var(--pqc-accent) 22%, transparent);
+	border-block-start: 4px solid var(--pqc-accent);
+	border-radius: var(--pqc-radius);
+	transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pqc-card:hover,
+.pqc-card:focus-within {
+	border-color: var(--pqc-accent);
+	box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--pqc-accent) 45%, transparent);
+	transform: translateY(-3px);
+}
+.pqc-card:focus-within {
+	outline: 2px solid var(--pqc-accent);
+	outline-offset: 2px;
+}
+.pqc-card__image {
+	margin: calc(-1 * var(--space-m, 1.25rem)) calc(-1 * var(--space-m, 1.25rem)) var(--space-2xs, 0.25rem);
+}
+.pqc-card__image img {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+.pqc-card__meta {
+	margin: 0;
+	font-size: var(--text-xs, 0.8rem);
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	color: color-mix(in srgb, var(--pqc-accent) 70%, currentColor);
+}
+.pqc-card__title {
+	margin: 0;
+	font-size: var(--h5, 1.125rem);
+	line-height: 1.3;
+}
+.pqc-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+/* The whole card is clickable. */
+.pqc-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.pqc-card__title a:focus-visible {
+	outline: none;
+}
+.pqc-card__text {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	font-size: var(--text-s, 0.95rem);
+	opacity: 0.8;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+}
+.pqc-card__more {
+	margin: auto 0 0;
+	padding-block-start: var(--space-xs, 0.5rem);
+	font-size: var(--text-s, 0.95rem);
+	font-weight: 600;
+	color: var(--pqc-accent);
+}
+.pqc-empty {
+	opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+	.pqc-card {
+		transition: none;
+	}
+	.pqc-card:hover,
+	.pqc-card:focus-within {
+		transform: none;
+	}
+}

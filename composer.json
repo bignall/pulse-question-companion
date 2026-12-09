@@ -1,0 +1,64 @@
+{
+	"name": "bignall/pulse-question-companion",
+	"description": "Shows recent questions or tips from your Pulse Question sites on a site without Pulse Question, fetched daily and kept locally.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.1",
+		"bignall/wp-foundation": "^0.1.11",
+		"bignall/wp-site-sync": "^0.1.1"
+	},
+	"require-dev": {
+		"phpcompatibility/phpcompatibility-wp": "*",
+		"phpunit/phpunit": "^10.5",
+		"wp-coding-standards/wpcs": "^3.1"
+	},
+	"autoload": {
+		"psr-4": {
+			"PulseQuestionCompanion\\": "src/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"PulseQuestionCompanion\\Tests\\": "tests/"
+		}
+	},
+	"extra": {
+		"strauss": {
+			"target_directory": "vendor-prefixed",
+			"namespace_prefix": "PulseQuestionCompanion\\Vendor\\",
+			"classmap_prefix": "PulseQuestionCompanion_Vendor_",
+			"packages": [
+				"bignall/wp-foundation",
+				"bignall/wp-site-sync"
+			],
+			"delete_vendor_packages": true,
+			"update_call_sites": false
+		}
+	},
+	"scripts": {
+		"prefix-namespaces": [
+			"@composer --working-dir=tools/strauss install --no-interaction --no-progress",
+			"@php tools/strauss/strauss.php",
+			"@composer dump-autoload"
+		],
+		"post-install-cmd": [
+			"@prefix-namespaces"
+		],
+		"post-update-cmd": [
+			"@prefix-namespaces"
+		],
+		"test": "phpunit",
+		"lint": "phpcs"
+	},
+	"config": {
+		"platform": {
+			"php": "8.1.0"
+		},
+		"platform-check": false,
+		"sort-packages": true,
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	}
+}

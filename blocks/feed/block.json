@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pulse-question-companion/feed",
+	"title": "Pulse Question feed",
+	"category": "widgets",
+	"icon": "format-chat",
+	"description": "The latest questions or tips from your connected Pulse Question sites, as cards.",
+	"keywords": [ "question", "tip", "pulse" ],
+	"textdomain": "pulse-question-companion",
+	"attributes": {
+		"count": { "type": "number", "default": 6 },
+		"site": { "type": "string", "default": "" },
+		"category": { "type": "string", "default": "" },
+		"images": { "type": "boolean", "default": true },
+		"text": { "type": "boolean", "default": true },
+		"newTab": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "file:./editor.js",
+	"style": "pqc-front"
+}

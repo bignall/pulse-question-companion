@@ -1,0 +1,10 @@
+*.zip
+.DS_Store
+/vendor/
+/vendor-prefixed/
+/dist/
+.phpunit.result.cache
+_site/
+node_modules/
+.phpcs.cache
+/tools/strauss/vendor/

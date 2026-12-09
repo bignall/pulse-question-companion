@@ -1,0 +1,33 @@
+<?php
+/**
+ * Wires the plugin together once WP Foundation says it's ready.
+ *
+ * @package PulseQuestionCompanion
+ */
+
+declare(strict_types=1);
+
+namespace PulseQuestionCompanion;
+
+use PulseQuestionCompanion\Vendor\Bignall\WPFoundation\Plugin;
+
+final class App {
+
+	public static function boot( Plugin $plugin ): void {
+		Sync::connections()->init();
+		Front\Render::init();
+		Front\Shortcode::init();
+		Front\Block::init();
+		if ( is_admin() ) {
+			Admin\SettingsPage::init( $plugin );
+		}
+	}
+
+	public static function url( string $path = '' ): string {
+		return plugins_url( $path, PULSE_QUESTION_COMPANION_FILE );
+	}
+
+	public static function path( string $path = '' ): string {
+		return plugin_dir_path( PULSE_QUESTION_COMPANION_FILE ) . $path;
+	}
+}
