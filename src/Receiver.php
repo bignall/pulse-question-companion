@@ -21,7 +21,9 @@ final class Receiver extends Base {
 	 * @return array<string, mixed>
 	 */
 	public function receive( array $connection, array $document ): array {
-		$kept = Items::keep( (string) $connection['id'], $document );
+		$copy = Items::keep( (string) $connection['id'], $document );
+		Posts::sync( (string) $connection['id'], $copy['site'], $copy['items'] );
+		$kept = count( $copy['items'] );
 		$out  = array( 'items' => $kept );
 		if ( 0 === $kept ) {
 			$out['message'] = __( 'That site hasn\'t asked any questions yet.', 'pulse-question-companion' );
@@ -31,6 +33,7 @@ final class Receiver extends Base {
 
 	public function forget( string $id ): void {
 		Items::forget( $id );
+		Posts::forget( $id );
 	}
 
 	/**

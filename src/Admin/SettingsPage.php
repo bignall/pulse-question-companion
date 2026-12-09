@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace PulseQuestionCompanion\Admin;
 
 use PulseQuestionCompanion\Front\Shortcode;
+use PulseQuestionCompanion\Posts;
 use PulseQuestionCompanion\Sync;
 use PulseQuestionCompanion\Vendor\Bignall\WPFoundation\Plugin;
 use PulseQuestionCompanion\Vendor\Bignall\WPFoundation\Settings\Fields;
@@ -72,6 +73,14 @@ final class SettingsPage {
 			static function (): void {
 				echo '<p><code>[' . esc_html( Shortcode::TAG ) . ' count="6"]</code></p>';
 				echo '<p class="description">' . esc_html__( 'Also: site="(a site\'s address, e.g. example.com)", category="(a category slug)", images="no", text="no", new_tab="yes".', 'pulse-question-companion' ) . '</p>';
+			}
+		);
+		$f->html(
+			__( 'Your own design', 'pulse-question-companion' ),
+			static function (): void {
+				echo '<p>' . esc_html__( 'Each question is also a hidden post, so a page builder such as Etch can loop over them in your own layout. Loop over the post type below, newest first. Its title is the question, its date the day it was asked, its excerpt the short text and its link the question on its own site. Its topics are its categories.', 'pulse-question-companion' ) . '</p>';
+				echo '<p><code>post_type: ' . esc_html( Posts::TYPE ) . '</code> &nbsp; <code>' . esc_html__( 'topics', 'pulse-question-companion' ) . ': ' . esc_html( Posts::TOPIC ) . '</code></p>';
+				echo '<p class="description">' . esc_html__( 'Custom fields: pqc_image, pqc_thumb, pqc_image_alt, pqc_answers, pqc_more, pqc_site_name, pqc_site_url, pqc_site_label.', 'pulse-question-companion' ) . '</p>';
 			}
 		);
 	}
