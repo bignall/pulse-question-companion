@@ -19,17 +19,29 @@ final class ItemsTest extends TestCase {
 		$item = static fn ( string $title, string $asked, array $cats = array() ): array => array(
 			'title'      => $title,
 			'asked'      => $asked,
-			'categories' => array_map( static fn ( string $c ): array => array( 'slug' => $c, 'name' => ucfirst( $c ) ), $cats ),
+			'categories' => array_map(
+				static fn ( string $c ): array => array(
+					'slug' => $c,
+					'name' => ucfirst( $c ),
+				),
+				$cats
+			),
 		);
 		return array(
 			array(
 				'id'    => 'a',
-				'site'  => array( 'name' => 'Site A', 'url' => 'https://www.a.example/' ),
+				'site'  => array(
+					'name' => 'Site A',
+					'url' => 'https://www.a.example/',
+				),
 				'items' => array( $item( 'A3', '2026-12-09', array( 'food' ) ), $item( 'A2', '2026-12-08' ), $item( 'A1', '2026-12-06', array( 'food' ) ) ),
 			),
 			array(
 				'id'    => 'b',
-				'site'  => array( 'name' => 'Site B', 'url' => 'https://b.example/' ),
+				'site'  => array(
+					'name' => 'Site B',
+					'url' => 'https://b.example/',
+				),
 				'items' => array( $item( 'B2', '2026-12-09' ), $item( 'B1', '2026-12-07', array( 'food' ) ) ),
 			),
 		);

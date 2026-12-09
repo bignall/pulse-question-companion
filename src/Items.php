@@ -32,9 +32,9 @@ final class Items {
 	 * Keep a site's questions in place of the last copy.
 	 *
 	 * @param array<string, mixed> $document The feed.
-	 * @return int How many were kept.
+	 * @return array{site: array<string, string>, fetched: int, items: list<array<string, mixed>>} What was kept.
 	 */
-	public static function keep( string $id, array $document ): int {
+	public static function keep( string $id, array $document ): array {
 		$site  = is_array( $document['site'] ?? null ) ? $document['site'] : array();
 		$items = array();
 		foreach ( array_slice( (array) ( $document['items'] ?? array() ), 0, self::MAX ) as $raw ) {
@@ -43,23 +43,20 @@ final class Items {
 				$items[] = $item;
 			}
 		}
-		update_option(
-			self::option( $id ),
-			array(
-				'site'    => array(
-					'name'  => sanitize_text_field( (string) ( $site['name'] ?? '' ) ),
-					'url'   => esc_url_raw( (string) ( $site['url'] ?? '' ) ),
-					'label' => sanitize_text_field( (string) ( $site['label'] ?? '' ) ),
-				),
-				'fetched' => time(),
-				'items'   => $items,
+		$copy = array(
+			'site'    => array(
+				'name'  => sanitize_text_field( (string) ( $site['name'] ?? '' ) ),
+				'url'   => esc_url_raw( (string) ( $site['url'] ?? '' ) ),
+				'label' => sanitize_text_field( (string) ( $site['label'] ?? '' ) ),
 			),
-			false
+			'fetched' => time(),
+			'items'   => $items,
 		);
-		$index        = self::held();
-		$index[]      = $id;
+		update_option( self::option( $id ), $copy, false );
+		$index   = self::held();
+		$index[] = $id;
 		update_option( self::INDEX, array_values( array_unique( $index ) ), false );
-		return count( $items );
+		return $copy;
 	}
 
 	/** Remove a connection's copy. */
@@ -171,6 +168,7 @@ final class Items {
 				$cats[] = array(
 					'slug' => sanitize_title( (string) $cat['slug'] ),
 					'name' => sanitize_text_field( (string) ( $cat['name'] ?? $cat['slug'] ) ),
+					'url'  => self::url( $cat['url'] ?? '' ),
 				);
 			}
 		}

@@ -22,10 +22,19 @@ final class LifecycleTask implements Task {
 		delete_transient( Sync::channel()->lock() );
 	}
 
-	public function upgrade( Plugin $plugin, string $from, string $to ): void {}
+	/**
+	 * From 0.1: make the posts from the questions already kept. Upgrades run before WordPress can
+	 * make links, so this waits for init, once the post type is registered.
+	 */
+	public function upgrade( Plugin $plugin, string $from, string $to ): void {
+		if ( version_compare( $from, '0.2.0', '<' ) ) {
+			add_action( 'init', array( Posts::class, 'fromKept' ), 20 );
+		}
+	}
 
 	public function uninstall( Plugin $plugin ): void {
 		global $wpdb;
+		Posts::removeAll();
 		// By name, in case the index went first.
 		$names = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( Items::INDEX . '_' ) . '%' )

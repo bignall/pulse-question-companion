@@ -14,6 +14,7 @@ use PulseQuestionCompanion\Vendor\Bignall\WPFoundation\Plugin;
 final class App {
 
 	public static function boot( Plugin $plugin ): void {
+		Posts::init();
 		Sync::connections()->init();
 		Front\Render::init();
 		Front\Shortcode::init();
