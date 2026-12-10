@@ -3,7 +3,7 @@
  * Plugin Name:       Pulse Question Companion
  * Plugin URI:        https://github.com/bignall/pulse-question-companion
  * Description:       Shows the latest questions or tips from your Pulse Question sites on this site. It fetches them once a day and keeps a copy, so pages never wait on the other sites.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            RB Creative Solutions
