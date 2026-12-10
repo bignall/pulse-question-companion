@@ -63,6 +63,10 @@ In Etch, for example, a loop of `{"post_type": "pqc_question", "posts_per_page":
 
 Each daily sync adds new questions, updates changed ones and removes ones that have left the feed. Disconnecting a site removes its posts.
 
+## Support and registration
+
+The settings screen has a support box with optional free registration, shared with RB Creative Solutions' other plugins (registering in one counts for all of them on that site). Registrations go to `https://rbcreativesolutions.net/wp-json/rb-registrations/v1/register` only when the form is submitted. Hide the box with its "Hide this" link, or the `pqc_show_support_box` filter.
+
 ## What's kept
 
 What's kept for each site:
