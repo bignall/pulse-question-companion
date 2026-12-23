@@ -26,7 +26,8 @@ final class SettingsPage {
 	private static ?Screen $screen = null;
 
 	public static function init( Plugin $plugin ): void {
-		self::screen()->init();
+		// On init, not while plugins load, so their labels can be translated.
+		add_action( 'init', static fn () => self::screen()->init() );
 		add_action( 'init', static fn () => $plugin->settingsPage( self::page() ) );
 	}
 

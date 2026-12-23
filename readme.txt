@@ -4,7 +4,7 @@ Tags: questions, tips, feed, cards
 Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 8.1
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ This plugin fetches questions from the Pulse Question sites you connect, once a 
 If you choose to register (free, optional, from the box on the settings screen), Pulse Question Companion sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
 == Changelog ==
+
+= 0.3.1 =
+* Fixed: sites that show debug messages printed a notice on every page, which could stop redirects such as cloaked links from working.
 
 = 0.3.0 =
 * A support box on the settings screen, with optional free registration shared with RB Creative Solutions' other plugins. Nothing is sent unless you fill in the form.

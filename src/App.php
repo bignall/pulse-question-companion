@@ -15,7 +15,8 @@ final class App {
 
 	public static function boot( Plugin $plugin ): void {
 		Posts::init();
-		Sync::connections()->init();
+		// On init, so its translated messages aren't loaded too early.
+		add_action( 'init', static fn () => Sync::connections()->init(), 0 );
 		Front\Render::init();
 		Front\Shortcode::init();
 		Front\Block::init();
